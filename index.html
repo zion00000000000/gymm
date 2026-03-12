@@ -1,0 +1,577 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power Gym | Push Your Limits</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/scrollreveal"></script>
+
+    <style>
+        :root {
+            --primary-red: #cc0000;
+            --hover-red: #ff1a1a;
+            --bg-dark: #0a0a0a;
+            --card-bg: #161616;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: var(--bg-dark);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 0;
+            z-index: 1000;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+            transition: 0.4s;
+        }
+
+        .navbar.scrolled {
+            background: black;
+            padding: 10px 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-red);
+        }
+
+        .brand-name {
+            font-family: 'Oswald';
+            font-size: 24px;
+            letter-spacing: 3px;
+        }
+
+        /* HERO */
+        .hero {
+            height: 100vh;
+            width: 100%;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)),
+            url("https://images.unsplash.com/photo-1599058917212-d750089bc07e?q=80&w=1600");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10%;
+        }
+
+        .hero-content {
+            text-align: right;
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-family: 'Oswald';
+            font-size: 80px;
+            line-height: 0.9;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .tagline {
+            color: var(--primary-red);
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+        }
+
+        .cta-button {
+            background: var(--primary-red);
+            padding: 18px 50px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 4px;
+            transition: 0.3s;
+            display: inline-block;
+            cursor: pointer;
+            border: none;
+        }
+
+        .cta-button:hover {
+            background: var(--hover-red);
+            transform: translateY(-4px);
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 100px 5%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .section-title {
+            font-family: 'Oswald';
+            font-size: 45px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 60px;
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 4px;
+            background: var(--primary-red);
+            display: block;
+            margin: 10px auto;
+        }
+
+        /* FEATURES GRID */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #classes .feature-card {
+            padding: 0;
+            height: 380px;
+            display: flex;
+            align-items: flex-end;
+            background-size: cover;
+            background-position: center;
+            border: 1px solid #222;
+        }
+
+        .card-content-overlay {
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 30%, transparent 100%);
+            padding: 30px 20px;
+            width: 100%;
+            text-align: left;
+        }
+
+        .card-content-overlay h3 {
+            font-family: 'Oswald';
+            margin-bottom: 10px;
+            font-size: 22px;
+        }
+
+        .card-content-overlay p {
+            color: #ccc;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .strength-bg { background-image: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48'); }
+        .cardio-bg { background-image: url('https://images.unsplash.com/photo-1538805060514-97d9cc17730c'); }
+        .flex-bg { background-image: url('https://images.unsplash.com/photo-1552196563-55cd4e45efb3'); }
+
+        #classes .feature-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--primary-red);
+            box-shadow: 0 10px 20px rgba(204,0,0,0.3);
+        }
+
+        /* MEMBERSHIP */
+        .rates-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .rate-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .rate-box {
+            height: 420px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            border: 1px solid #222;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .rate-box:hover {
+            transform: scale(1.03);
+            border-color: var(--primary-red);
+            box-shadow: 0 0 30px rgba(204,0,0,0.4);
+        }
+
+        .rate-box::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.75);
+            transition: 0.3s;
+        }
+
+        .rate-box:hover::before {
+            background: rgba(0,0,0,0.6);
+        }
+
+        .rate-inner {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+        }
+
+        .rate-inner h3 {
+            font-family: 'Oswald';
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 40px;
+            color: var(--primary-red);
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .reg-btn-text {
+            display: inline-block;
+            margin-top: 20px;
+            font-family: 'Oswald';
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #fff;
+            transition: 0.3s;
+        }
+
+        .rate-box:hover .reg-btn-text {
+            color: var(--primary-red);
+        }
+
+        .reg-btn-text span {
+            background: var(--primary-red);
+            padding: 4px 10px;
+            margin-left: 5px;
+            color: white;
+        }
+
+        /* ABOUT */
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-image {
+            height: 400px;
+            background: url("https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b") center/cover no-repeat;
+            border: 1px solid #222;
+        }
+
+        .about-text h3 {
+            font-family: 'Oswald';
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: #ccc;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 50px;
+            text-align: center;
+            border-top: 1px solid #222;
+            color: #aaa;
+        }
+
+        /* MOBILE */
+        @media(max-width:768px){
+            .nav-container { flex-direction: column; gap: 15px; }
+            .nav-links { display: none; }
+            .hero { justify-content: center; padding: 0; }
+            .hero-content { text-align: center; }
+            .hero h1 { font-size: 50px; }
+            .about-container { grid-template-columns: 1fr; }
+            .about-image { height: 250px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#membership">Membership</a></li>
+            </ul>
+            <div class="brand-name">POWER GYM</div>
+            <ul class="nav-links">
+                <li><a href="#classes">Classes</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero" id="home">
+        <div class="hero-content">
+            <h1>PUSH YOUR<br>LIMITS</h1>
+            <p class="tagline">THE FASTEST WAY TO YOUR GOALS</p>
+            <a href="#membership" class="cta-button">Join Us Now</a>
+        </div>
+    </header>
+
+    <section id="membership">
+        <h2 class="section-title">MEMBERSHIP</h2>
+        <p class="section-subtitle">Choose your plan & start today</p>
+
+        <div class="rates-container">
+            <a href="payment.html?plan=daily" class="rate-link">
+                <div class="rate-box reveal" style="background-image:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48');">
+                    <div class="rate-inner">
+                        <h3>DAILY PASS</h3>
+                        <p class="price">₱150</p>
+                        <p>Full gym access</p>
+                        <p>All equipment included</p>
+                        <p>Locker room access</p>
+                        <div class="reg-btn-text">Select Plan <span>→</span></div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="payment.html?plan=monthly" class="rate-link">
+                <div class="rate-box reveal" style="background-image:url('https://images.unsplash.com/photo-1583454110551-21f2fa2afe61');">
+                    <div class="rate-inner">
+                        <h3>MONTHLY</h3>
+                        <p class="price">₱1,200</p>
+                        <p>Unlimited gym access</p>
+                        <p>Free fitness assessment</p>
+                        <p>Access to group classes</p>
+                        <div class="reg-btn-text">Select Plan <span>→</span></div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="payment.html?plan=pt" class="rate-link">
+                <div class="rate-box reveal" style="background-image:url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b');">
+                    <div class="rate-inner">
+                        <h3>PERSONAL TRAINING</h3>
+                        <p class="price">₱500 / session</p>
+                        <p>1-on-1 coaching</p>
+                        <p>Personalized workout plan</p>
+                        <p>Nutrition guidance</p>
+                        <div class="reg-btn-text">Select Plan <span>→</span></div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <section id="classes" style="background:#111; max-width: 100%;">
+        <h2 class="section-title">OUR CLASSES</h2>
+        <p class="section-subtitle">From strength and Muscle Building Training to Flexibility and Recovery</p>
+
+        <div class="features-grid">
+            <div class="feature-card reveal strength-bg">
+                <div class="card-content-overlay">
+                    <h3>STRENGTH AND MUSCLE BUILDING</h3>
+                    <p>Build strength with Bench Press, Deadlifts, Squats, and Bicep Curls to develop a stronger physique.</p>
+                </div>
+            </div>
+
+            <div class="feature-card reveal cardio-bg">
+                <div class="card-content-overlay">
+                    <h3>CARDIOVASCULAR</h3>
+                    <p>Improve stamina and burn calories through Treadmill Running, Cycling, and Battle Ropes.</p>
+                </div>
+            </div>
+
+            <div class="feature-card reveal flex-bg">
+                <div class="card-content-overlay">
+                    <h3>FLEXIBILITY AND RECOVERY</h3>
+                    <p>Improve flexibility and support recovery through Yoga Flow, Planks, and Static Stretching.</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align:center; margin-top:40px;">
+            <button class="cta-button" id="toggleSchedule" style="padding:12px 30px; font-size:14px;">View Timetable</button>
+        </div>
+
+        <div id="timetable-container" style="display:none; margin-top: 50px; overflow-x: auto; padding-bottom: 20px;">
+            <h3 style="font-family:'Oswald'; text-align:center; color:var(--primary-red); margin-bottom:20px;">OFFICIAL GYM SCHEDULE</h3>
+            <table style="width:100%; border-collapse: collapse; background: #161616; color: white; text-align: center; font-size: 14px; min-width: 800px; border: 1px solid #333;">
+                <thead>
+                    <tr style="background: var(--primary-red); font-family: 'Oswald'; text-transform: uppercase;">
+                        <th style="padding: 15px; border: 1px solid #333;">Time</th>
+                        <th style="padding: 15px; border: 1px solid #333;">Sunday</th>
+                        <th style="padding: 15px; border: 1px solid #333;">Monday</th>
+                        <th style="padding: 15px; border: 1px solid #333;">Tuesday</th>
+                        <th style="padding: 15px; border: 1px solid #333;">Wednesday</th>
+                        <th style="padding: 15px; border: 1px solid #333;">Thursday</th>
+                        <th style="padding: 15px; border: 1px solid #333;">Friday</th>
+                        <th style="padding: 15px; border: 1px solid #333;">Saturday</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="padding: 15px; border: 1px solid #333; font-weight: bold;">6 AM</td>
+                        <td style="border: 1px solid #333;">-</td>
+                        <td style="border: 1px solid #333;">Battle Ropes</td>
+                        <td style="border: 1px solid #333;">Power Squats</td>
+                        <td style="border: 1px solid #333;">Battle Ropes</td>
+                        <td style="border: 1px solid #333;">Power Squats</td>
+                        <td style="border: 1px solid #333;">Battle Ropes</td>
+                        <td style="border: 1px solid #333;">Power Squats</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 15px; border: 1px solid #333; font-weight: bold;">9 AM</td>
+                        <td style="border: 1px solid #333;">Static Stretch</td>
+                        <td style="border: 1px solid #333;">Bench Press</td>
+                        <td style="border: 1px solid #333;">Deadlift</td>
+                        <td style="border: 1px solid #333;">Bench Press</td>
+                        <td style="border: 1px solid #333;">Deadlift</td>
+                        <td style="border: 1px solid #333;">Bench Press</td>
+                        <td style="border: 1px solid #333;">Deadlift</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 15px; border: 1px solid #333; font-weight: bold;">12 PM</td>
+                        <td style="border: 1px solid #333;">-</td>
+                        <td style="border: 1px solid #333;">Treadmill</td>
+                        <td style="border: 1px solid #333;">Stationary Cycling</td>
+                        <td style="border: 1px solid #333;">Treadmill</td>
+                        <td style="border: 1px solid #333;">Stationary Cycling</td>
+                        <td style="border: 1px solid #333;">Treadmill</td>
+                        <td style="border: 1px solid #333;">Stationary Cycling</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 15px; border: 1px solid #333; font-weight: bold;">3 PM</td>
+                        <td style="border: 1px solid #333;">Yoga Flow</td>
+                        <td style="border: 1px solid #333;">Bicep and Arm</td>
+                        <td style="border: 1px solid #333;">Core Plank</td>
+                        <td style="border: 1px solid #333;">Bicep and Arm</td>
+                        <td style="border: 1px solid #333;">Core Plank</td>
+                        <td style="border: 1px solid #333;">Bicep and Arm</td>
+                        <td style="border: 1px solid #333;">Core Plank</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">ABOUT US</h2>
+        <p class="section-subtitle">Who we are & why we train</p>
+        <div class="about-container">
+            <div class="about-image"></div>
+            <div class="about-text">
+                <h3>Welcome to Power Gym</h3>
+                <p>Power Gym is a modern fitness center dedicated to helping people reach their fitness goals. We provide high-quality equipment, expert trainers, and a motivating environment.</p>
+                <p>Whether your goal is to build muscle, lose weight, or stay healthy, our programs are designed to support your journey and help you become stronger every day.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <p>Email: powergym@email.com</p>
+        <p>Phone: +63 912 345 6789</p>
+        <p>Location: Manila, Philippines</p>
+        <p>© 2026 POWER GYM. NO EXCUSES.</p>
+    </footer>
+
+    <script>
+        // Navbar Scroll Effect
+        window.addEventListener("scroll", function() {
+            const nav = document.getElementById("navbar");
+            if (window.scrollY > 50) {
+                nav.classList.add("scrolled");
+            } else {
+                nav.classList.remove("scrolled");
+            }
+        });
+
+        // Toggle Schedule Logic
+        const toggleBtn = document.getElementById("toggleSchedule");
+        const timetable = document.getElementById("timetable-container");
+
+        toggleBtn.addEventListener("click", function() {
+            if (timetable.style.display === "none" || timetable.style.display === "") {
+                timetable.style.display = "block";
+                toggleBtn.textContent = "Hide Timetable";
+                // Smooth scroll to timetable
+                timetable.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+                timetable.style.display = "none";
+                toggleBtn.textContent = "View Timetable";
+            }
+        });
+
+        // Reveal Animations
+        ScrollReveal().reveal(".reveal, .about-container", {
+            delay: 200,
+            distance: "50px",
+            origin: "bottom",
+            duration: 1000,
+            interval: 200
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,463 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout | Power Gym</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #cc0000;
+            --accent-red: #ff1a1a;
+            --bg-dark: #050505;
+            --glass: rgba(18, 18, 18, 0.95);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: var(--bg-dark);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1600');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .checkout-wrapper {
+            width: 95%;
+            max-width: 1000px;
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid #333;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.9);
+        }
+
+        /* Left Side: Summary */
+        .summary-side {
+            background: linear-gradient(135deg, rgba(204, 0, 0, 0.15), transparent);
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-right: 1px solid #222;
+        }
+
+            .summary-side h2 {
+                font-family: 'Oswald';
+                font-size: 38px;
+                color: var(--primary-red);
+                margin-bottom: 5px;
+            }
+
+        .back-btn {
+            color: #777;
+            text-decoration: none;
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+            .back-btn:hover {
+                color: white;
+                transform: translateX(-5px);
+            }
+
+        .plan-price {
+            font-size: 48px;
+            font-weight: 700;
+            color: white;
+            margin: 15px 0;
+        }
+
+        .benefits {
+            list-style: none;
+            margin-top: 30px;
+        }
+
+            .benefits li {
+                color: #888;
+                font-size: 14px;
+                margin-bottom: 12px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+                .benefits li::before {
+                    content: '✓';
+                    color: var(--primary-red);
+                    font-weight: bold;
+                }
+
+        /* Right Side: Form */
+        .form-side {
+            padding: 60px;
+        }
+
+        .purchasing-banner {
+            background: #222;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-bottom: 35px;
+            border: 1px solid #333;
+        }
+
+            .purchasing-banner span {
+                color: var(--primary-red);
+                font-weight: 700;
+            }
+
+        /* Payment Method Toggle */
+        .method-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #333;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            color: #666;
+            background: rgba(255,255,255,0.02);
+        }
+
+            .tab.active {
+                border-color: var(--primary-red);
+                color: white;
+                background: rgba(204,0,0,0.1);
+            }
+
+        /* Input Styling */
+        .input-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            flex: 1;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 10px;
+            text-transform: uppercase;
+            color: #555;
+            margin-bottom: 8px;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            background: #000;
+            border: 1px solid #222;
+            color: white;
+            border-radius: 8px;
+            outline: none;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+            input:focus {
+                border-color: var(--primary-red);
+                background: #080808;
+            }
+
+        /* Payment Button & Spinner */
+        .pay-btn {
+            width: 100%;
+            padding: 20px;
+            background: var(--primary-red);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Oswald';
+            font-size: 20px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.4s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+            .pay-btn:hover {
+                background: var(--accent-red);
+                box-shadow: 0 15px 30px rgba(204,0,0,0.4);
+                transform: translateY(-3px);
+            }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            display: none;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+		@keyframes fadeIn {
+			from { 
+			opacity: 0; transform: translateY(20px); 
+			}
+			to { opacity: 1; transform: translateY(0); 
+			}
+		}
+        
+		@media (max-width: 850px) {
+            .checkout-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-side {
+                padding: 40px;
+                border-right: none;
+                border-bottom: 1px solid #222;
+            }
+
+            .form-side {
+                padding: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="checkout-wrapper">
+        <div class="summary-side">
+            <a href="index.html" class="back-btn">← Cancel Transaction</a>
+
+            <div class="content">
+                <h2 id="plan-title">MEMBERSHIP</h2>
+                <div class="plan-price" id="plan-price">₱0.00</div>
+
+                <ul class="benefits">
+                    <li>Unlimited Gym Access</li>
+                    <li>Free Locker Usage</li>
+                    <li>Access to Group Classes</li>
+                </ul>
+            </div>
+
+            <p style="font-size: 10px; color: #444; letter-spacing: 1px;">ENCRYPTED BY POWER SECURE™</p>
+        </div>
+
+        <div class="form-side">
+            <div class="purchasing-banner">
+                PURCHASING: <span id="label-plan">...</span>
+            </div>
+
+            <div class="method-tabs">
+                <div class="tab active" onclick="setMethod('CARD')">CREDIT CARD</div>
+                <div class="tab" onclick="setMethod('GCASH')">GCASH</div>
+                <div class="tab" onclick="setMethod('PAYMAYA')">PAYMAYA</div>
+            </div>
+
+				<form id="pay-form">
+		<div class="input-group">
+			<label id="label-name">Full Name on Card</label>
+			<input type="text" placeholder="e.g. Juan Dela Cruz" required>
+		</div>
+		<div class="input-group">
+			<label id="label-number">Account Number</label>
+			<input type="text" id="main-number-input" placeholder="0000 0000 0000 0000" required>
+		</div>
+
+		<div class="input-row" id="card-only-fields">
+			<div class="input-group">
+				<label>Expiry / Date</label>
+				<input type="text" id="expiry-input" placeholder="MM / YY" required>
+			</div>
+			<div class="input-group">
+				<label>CVV / PIN</label>
+				<input type="password" id="cvv-input" placeholder="***" required>
+			</div>
+		</div>
+
+		<button type="submit" class="pay-btn" id="pay-button">
+			<div class="spinner" id="btn-spinner"></div>
+			<span id="btn-text">Secure Payment</span>
+		</button>
+	</form>
+
+	<script>
+		// URL Param Logic remains the same
+		const params = new URLSearchParams(window.location.search);
+		const plan = params.get('plan');
+		const title = document.getElementById('plan-title');
+		const price = document.getElementById('plan-price');
+		const label = document.getElementById('label-plan');
+
+		// Set plan details based on URL
+		if (plan === 'daily') {
+			title.innerText = "Daily Pass";
+			price.innerText = "₱150.00";
+			label.innerText = "DAILY GYM PASS";
+		} else if (plan === 'monthly') {
+			title.innerText = "Monthly Plan";
+			price.innerText = "₱1,200.00";
+			label.innerText = "MONTHLY FULL ACCESS";
+		} else if (plan === 'pt') {
+			title.innerText = "PT Session";
+			price.innerText = "₱500.00";
+			label.innerText = "1-ON-1 COACHING";
+		}
+
+		let currentMethod = 'CARD';
+
+		function setMethod(method) {
+			currentMethod = method;
+			document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+			event.currentTarget.classList.add('active');
+
+			const cardFields = document.getElementById('card-only-fields');
+			const nameLabel = document.getElementById('label-name');
+			const numberLabel = document.getElementById('label-number');
+			const numberInput = document.getElementById('main-number-input');
+			
+			const expiryInput = document.getElementById('expiry-input');
+			const cvvInput = document.getElementById('cvv-input');
+
+			// Reset input value when switching
+			numberInput.value = "";
+
+			if (method === 'GCASH' || method === 'PAYMAYA') {
+				cardFields.style.display = 'none';
+				nameLabel.innerText = "Account Name";
+				numberLabel.innerText = method + " Registered Number";
+				numberInput.placeholder = "0912 345 6789";
+				expiryInput.removeAttribute('required');
+				cvvInput.removeAttribute('required');
+			} else {
+				cardFields.style.display = 'flex';
+				nameLabel.innerText = "Full Name on Card";
+				numberLabel.innerText = "Account Number";
+				numberInput.placeholder = "0000 0000 0000 0000";
+				expiryInput.setAttribute('required', '');
+				cvvInput.setAttribute('required', '');
+			}
+		}
+
+		// --- INPUT MASKING LOGIC ---
+
+		const numberInput = document.getElementById('main-number-input');
+		const expiryInput = document.getElementById('expiry-input');
+		const cvvInput = document.getElementById('cvv-input');
+
+		// 1. Account Number / Phone Number Masking
+		numberInput.addEventListener('input', (e) => {
+			let value = e.target.value.replace(/\D/g, ''); // Remove non-digits
+			
+			if (currentMethod === 'CARD') {
+				// Card: Max 16 digits, space every 4
+				value = value.substring(0, 16);
+				e.target.value = value.replace(/(\d{4})(?=\d)/g, '$1 ');
+			} else {
+				// GCash/Maya: Max 11 digits, format 0912 345 6789
+				value = value.substring(0, 11);
+				let formatted = "";
+				if (value.length > 0) formatted += value.substring(0, 4);
+				if (value.length > 4) formatted += " " + value.substring(4, 7);
+				if (value.length > 7) formatted += " " + value.substring(7, 11);
+				e.target.value = formatted;
+			}
+		});
+
+		// 2. Expiry Date Masking (MM/YY)
+		expiryInput.addEventListener('input', (e) => {
+			let value = e.target.value.replace(/\D/g, '');
+			value = value.substring(0, 4);
+			if (value.length > 2) {
+				e.target.value = value.substring(0, 2) + '/' + value.substring(2, 4);
+			} else {
+				e.target.value = value;
+			}
+		});
+
+		// 3. CVV Masking (Max 3 digits)
+		cvvInput.addEventListener('input', (e) => {
+			let value = e.target.value.replace(/\D/g, '');
+			e.target.value = value.substring(0, 3);
+		});
+
+		// Submission
+		// Handle Checkout Submission with Custom Notification
+document.getElementById('pay-form').onsubmit = function (e) {
+    e.preventDefault();
+    const btnText = document.getElementById('btn-text');
+    const spinner = document.getElementById('btn-spinner');
+    const btn = document.getElementById('pay-button');
+    const formSide = document.querySelector('.form-side');
+
+    // Start loading state
+    btnText.innerText = "VERIFYING...";
+    spinner.style.display = "block";
+    btn.style.pointerEvents = "none";
+    btn.style.opacity = "0.8";
+
+    // Simulate payment processing
+    setTimeout(() => {
+        // Replace form content with Success Notification
+        formSide.innerHTML = `
+            <div style="text-align: center; animation: fadeIn 0.5s ease-out;">
+                <div style="width: 80px; height: 80px; background: #28a745; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 40px; margin: 0 auto 20px;">
+                    ✓
+                </div>
+                <h2 style="font-family: 'Oswald'; font-size: 32px; color: white; margin-bottom: 10px;">WELCOME TO THE TEAM!</h2>
+                <p style="color: #888; margin-bottom: 30px; line-height: 1.6;">
+                    Your <strong>${label.innerText}</strong> is now <span style="color: #28a745; font-weight: bold;">ACTIVE</span>.<br>
+                    Now get yo bitch ass on nigga!
+                </p>
+                <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 12px; border: 1px solid #333; margin-bottom: 30px; text-align: left;">
+                    <p style="font-size: 12px; color: #555; text-transform: uppercase; margin-bottom: 5px;">Member Status</p>
+                    <p style="color: white; font-weight: bold; margin-bottom: 15px;">Active</p>
+                    <p style="font-size: 12px; color: #555; text-transform: uppercase; margin-bottom: 5px;">Access Code</p>
+                    <p style="color: var(--primary-red); font-family: monospace; font-size: 18px; font-weight: bold;">PG-${Math.floor(1000 + Math.random() * 9000)}</p>
+                </div>
+                <a href="index.html" class="pay-btn" style="text-decoration: none;">Go to Dashboard</a>
+            </div>
+        `;
+    }, 3000);
+};
+	</script>
+</body>
+</html>
